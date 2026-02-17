@@ -8,7 +8,7 @@ import { useRouter } from "expo-router";
 
 const FRAME_STEP = 16;
 
-function msToMinSecMs(ms) {
+function msToMinSecMs(ms: number) {
   const minutes = Math.floor(ms / 60000);
   const remainingMsAfterMinutes = ms % 60000;
   const seconds = Math.floor(remainingMsAfterMinutes / 1000);
