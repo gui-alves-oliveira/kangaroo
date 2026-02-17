@@ -15,6 +15,9 @@ export default function PlayerScreen() {
     isPlaying: false,
   });
 
+  const [takeoff, setTakeoff] = useState(null);
+  const [landing, setLanding] = useState(null);
+
   const handleToggleVideoPlay = async () => {
     if (!videoRef.current) return;
 
@@ -41,6 +44,20 @@ export default function PlayerScreen() {
     const newPosition = Math.max(0, videoStatus.positionMillis - FRAME_STEP);
     await videoRef.current.setPositionAsync(newPosition);
   };
+
+  const handleMarkTakeoff = () => {
+    if (videoStatus.isLoaded) {
+      setTakeoff(videoStatus.positionMillis);
+    }
+  };
+
+  const handleMarkLanding = () => {
+    if (videoStatus.isLoaded) {
+      setLanding(videoStatus.positionMillis);
+    }
+  };
+
+  const handleCalculate = () => {};
 
   return (
     <View className="flex h-screen bg-neutral-900">
@@ -83,9 +100,36 @@ export default function PlayerScreen() {
               </TouchableOpacity>
             </View>
 
-            <TouchableOpacity className="bg-violet-500 h-16 px-10 flex items-center justify-center rounded-full">
-              <Text className="text-lg text-white text-center">Calcular</Text>
-            </TouchableOpacity>
+            {!takeoff && (
+              <TouchableOpacity
+                onPress={handleMarkTakeoff}
+                className="bg-violet-500 h-16 px-10 flex items-center justify-center rounded-full"
+              >
+                <Text className="text-lg text-white text-center">
+                  Decolagem
+                </Text>
+              </TouchableOpacity>
+            )}
+
+            {takeoff && !landing && (
+              <TouchableOpacity
+                onPress={handleMarkLanding}
+                className="bg-violet-500 h-16 px-10 flex items-center justify-center rounded-full"
+              >
+                <Text className="text-lg text-white text-center">
+                  Aterrisagem
+                </Text>
+              </TouchableOpacity>
+            )}
+
+            {takeoff && landing && (
+              <TouchableOpacity
+                onPress={handleCalculate}
+                className="bg-violet-500 h-16 px-10 flex items-center justify-center rounded-full"
+              >
+                <Text className="text-lg text-white text-center">Calcular</Text>
+              </TouchableOpacity>
+            )}
           </View>
         </View>
       </SafeAreaView>
