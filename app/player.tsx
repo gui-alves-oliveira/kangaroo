@@ -4,10 +4,12 @@ import { useVideo } from "./_layout";
 import { Video } from "expo-av";
 import { useRef, useState } from "react";
 import { Pause, Play, StepBack, StepForward } from "lucide-react-native";
+import { useRouter } from "expo-router";
 
 const FRAME_STEP = 16;
 
 export default function PlayerScreen() {
+  const router = useRouter();
   const { videoUri } = useVideo();
 
   const videoRef = useRef<Video>(null);
@@ -57,7 +59,14 @@ export default function PlayerScreen() {
     }
   };
 
-  const handleCalculate = () => {};
+  const handleCalculate = () => {
+    router.navigate({
+      pathname: "/result",
+      params: {
+        flightTime: Number(landing) - Number(takeoff),
+      },
+    });
+  };
 
   return (
     <View className="flex h-screen bg-neutral-900">
