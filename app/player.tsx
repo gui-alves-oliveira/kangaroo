@@ -3,10 +3,21 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useVideo } from "./_layout";
 import { Video } from "expo-av";
 import { useRef, useState } from "react";
-import { Pause, Play, StepBack, StepForward } from "lucide-react-native";
+import { Pause, Play, StepBack, StepForward, X } from "lucide-react-native";
 import { useRouter } from "expo-router";
 
 const FRAME_STEP = 16;
+
+function msToMinSecMs(ms) {
+  const minutes = Math.floor(ms / 60000);
+  const remainingMsAfterMinutes = ms % 60000;
+  const seconds = Math.floor(remainingMsAfterMinutes / 1000);
+  const milliseconds = remainingMsAfterMinutes % 1000;
+  const formattedSeconds = seconds.toString().padStart(2, "0");
+  const formattedMs = milliseconds.toString().padStart(3, "0");
+
+  return `${minutes}:${formattedSeconds}:${formattedMs}`;
+}
 
 export default function PlayerScreen() {
   const router = useRouter();
@@ -73,14 +84,15 @@ export default function PlayerScreen() {
       <SafeAreaView className="flex flex-auto">
         <View className="flex justify-center items-center">
           <Video
-            style={{ height: "85%", width: "100%", aspectRatio: 9 / 16 }}
+            style={{ height: "83%", width: "100%", aspectRatio: 9 / 16 }}
             source={{ uri: videoUri }}
             ref={videoRef}
+            isLooping={true}
             onPlaybackStatusUpdate={(status) => setVideoStatus(status)}
           />
         </View>
 
-        <View className="px-8">
+        <View className="flex gap-2 px-8">
           <View className="flex flex-row items-center gap-6 px-2 bg-neutral-950 rounded-full h-20">
             <View className="flex flex-auto flex-row gap-1 bg-neutral-900 rounded-full h-16 items-center">
               <TouchableOpacity
@@ -138,6 +150,36 @@ export default function PlayerScreen() {
               >
                 <Text className="text-lg text-white text-center">Calcular</Text>
               </TouchableOpacity>
+            )}
+          </View>
+
+          <View className="flex flex-row h-12 gap-4">
+            {takeoff && (
+              <View className="flex-auto items-center inline-flex flex-row bg-neutral-800 h-10 rounded-full">
+                <Text className="text-neutral-600 text-center flex-auto">
+                  {msToMinSecMs(takeoff)}
+                </Text>
+                <TouchableOpacity
+                  className="size-10 flex justify-center items-center"
+                  onPress={() => setTakeoff(null)}
+                >
+                  <X color="#525252" />
+                </TouchableOpacity>
+              </View>
+            )}
+
+            {landing && (
+              <View className="flex-auto items-center inline-flex flex-row bg-neutral-800 h-10 rounded-full">
+                <Text className="text-neutral-600 text-center flex-auto">
+                  {msToMinSecMs(landing)}
+                </Text>
+                <TouchableOpacity
+                  className="size-10 flex justify-center items-center"
+                  onPress={() => setLanding(null)}
+                >
+                  <X color="#525252" />
+                </TouchableOpacity>
+              </View>
             )}
           </View>
         </View>
